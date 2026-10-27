@@ -1,5 +1,6 @@
 # VS Code local state
-.vscode/
+.vscode/*
+!.vscode/extensions.json
 *.code-workspace
 
 # Customer naming profiles (keep templates)
