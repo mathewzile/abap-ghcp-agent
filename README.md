@@ -5,7 +5,7 @@ A reusable Visual Studio Code workspace for agent-assisted SAP ABAP development 
 - Repository-wide Copilot routing in `.github/`
 - File-specific ABAP File Format (AFF) instructions
 - Project ABAP and Clean ABAP skills in `.github/skills/`
-- A `modern-abap-developer` agent in `.github/agents/`
+- `modern-abap-solution-architect`, `modern-abap-developer`, and `modern-abap-reviewer` agents in `.github/agents/`
 - Guidance for an ADT-compatible multi-root workspace
 
 Development standards live in skills. Root and file-specific instructions provide discovery, object routing, AFF handling, and validation workflow.
@@ -80,6 +80,26 @@ Customer naming conventions override the workspace defaults. Customer files are 
 How it works: Copilot maps the target destination to its profile and applies customer rules per object type or variable kind. Anything not maintained falls back to defaults: Clean ABAP (no Hungarian notation) for variables, and `Z` + type prefix (`ZCL_`, `ZIF_`, `ZI_`, ...) for objects. Fallback names are flagged; set `Unlisted types: ask` in a profile to be asked instead. Unmapped destinations use defaults and Copilot says so. Rules and defaults live in `.github/skills/abap-development-guide/references/naming.md`.
 
 To re-verify the setup end to end, run `/verify-naming-conventions <destination>` in Copilot Chat.
+
+## Reviewing ABAP
+
+Select the `modern-abap-reviewer` agent and pass a destination plus one target:
+
+```text
+XBB_DEV transport XBBK900123
+XBB_DEV package ZSD_ORDER
+XBB_DEV objects CLAS ZCL_SD_ORDER_PRICING, DDLS ZI_SALESORDER
+```
+
+The reviewer is read-only: it never edits files, runs commands, or changes, activates, fixes, or transports objects. It always runs ATC (which stores a check result in the system) and checks Clean Core (ATC plus ROSA released-object lookup), naming (customer profile first, defaults otherwise), and runtime robustness (dumps, memory, uncaught exceptions).
+
+The first line of its answer is `REVIEW RESULT: PASS` or `REVIEW RESULT: FAIL (<reasons>)`, followed by a summary and a findings table sorted by severity: Blocker, Major, Minor, then Existing Blocker, Existing Major, Existing Minor, then Info. Blocker and Major findings fail the review. For transports, findings in code the transport did not change are rated "Existing" and never block. The review also fails with `CONNECTION` when the ADT MCP server or the destination is not reachable, and with `ATC` when ATC cannot run; it never falls back to a static-only review.
+
+### ADT MCP server access
+
+The reviewer runs locally in VS Code only. The ADT extension registers the ADT MCP server itself; enable `adt.mcpServer.enabled` in the settings. It exposes every destination configured and logged on in the extension (the workspace folders). To review another system, add it with `ABAP: New Destination`; no change to `.mcp.json` is needed. If the server is disabled or the destination is not logged on, the review fails with `CONNECTION`.
+
+CI support is planned; see [TODO.md](TODO.md).
 
 ## ABAP File Formats
 

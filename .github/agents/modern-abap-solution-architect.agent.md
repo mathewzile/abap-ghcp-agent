@@ -1,5 +1,5 @@
 ---
-name: abap-solution-architect
+name: modern-abap-solution-architect
 description: "Research-driven SAP ABAP solution architect for project-specific requirement analysis, RICEFWA classification, BAdI and released API selection, Clean Core architecture, concrete object inventories, technical diagrams, and AI delivery feasibility. Use before development starts."
 argument-hint: Target workspace project and business requirement, including systems, constraints, and SAP release
 tools: [vscode, read, agent, search, web, 'abap-docs-mcp/*', 'adt-mcp-server/*']

@@ -33,7 +33,7 @@ Run a repeatable, non-destructive end-to-end test of customer naming resolution 
 
 ## 2. Run the solution architect
 
-Invoke the `abap-solution-architect` agent as a subagent with:
+Invoke the `modern-abap-solution-architect` agent as a subagent with:
 
 - Target project: the chosen destination.
 - Requirement: a custom table of discount rules (customer group, minimum order quantity, discount percentage, validity dates); a CDS view entity exposing the rules; a reusable class returning the highest applicable discount percentage for customer group, quantity, and date (no rule returns 0, invalid input raises an exception); rule access behind an injectable interface with ABAP Unit tests. No UI.
