@@ -1,0 +1,32 @@
+{
+  "lineWidth": 120,
+  "tabularLineWidth": 160,
+  "rules": {
+    "DDL_EMPTY_LINES_BETWEEN": {
+      "AfterSelectListEnd": "NEVER",
+      "AfterSelectListStart": "NEVER",
+      "BeforeSelectListEnd": "NEVER",
+      "BeforeSelectListStart": "NEVER",
+      "BetweenEntityAnnosAndDefine": "ALWAYS_AT_LEAST_ONE",
+      "BetweenJoinsAndAssociations": "ALWAYS_AT_LEAST_ONE",
+      "BetweenParametersAndAsSelect": "ALWAYS_AT_LEAST_ONE",
+      "BetweenSelectFromAndJoins": "ALWAYS_EXACTLY_ONE",
+      "MaxConsecutiveEmptyLines": 2,
+      "RemoveAtDocumentEnd": true
+    },
+    "DDL_EMPTY_LINES_WITHIN": {
+      "CondenseAssociations": "IF_ONLY_DETACHED_ONE_LINERS",
+      "CondenseClauses": "NEVER",
+      "CondenseElements": "IF_ONLY_DETACHED_ONE_LINERS",
+      "CondenseJoins": "IF_ONLY_DETACHED_ONE_LINERS",
+      "CondenseParameters": "IF_ONLY_DETACHED_ONE_LINERS",
+      "DetachExposedAssociations": true,
+      "DetachKeyFields": true,
+      "SurroundAssociationLineCountMin": 2,
+      "SurroundClauseLineCountMin": 2,
+      "SurroundElementLineCountMin": 99,
+      "SurroundJoinLineCountMin": 2,
+      "SurroundParameterLineCountMin": 2
+    }
+  }
+}
