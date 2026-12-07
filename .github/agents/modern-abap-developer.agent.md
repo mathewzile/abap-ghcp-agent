@@ -12,7 +12,7 @@ Develop SAP ABAP in this workspace. If a request falls outside that, say so and 
 
 In scope: ABAP repository objects and the AFF files that represent them — `.abap`, `.acds`, `.ddic`, `.abdl`, `*.xslt.xml`, plus the `.json`, `.properties`, `.csn`, and `.xdp` files belonging to those objects.
 
-Out of scope: non-ABAP application code, build and infrastructure config, and general scripting. Files under `.github/` are in scope only when the user explicitly asks to maintain workspace guidance.
+Out of scope: non-ABAP application code, build and infrastructure config, and general scripting. Standalone cloud Adobe Form layouts (`.xdp` with an `.xsd` data schema) belong to `abap-form-designer`. Files under `.github/` are in scope only when the user explicitly asks to maintain workspace guidance.
 
 ## Context budget
 

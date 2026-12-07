@@ -49,7 +49,7 @@ Choose one primary category and add secondary categories when the requirement sp
 - **I — Interface:** Direct inbound, outbound, or bidirectional integration with another system.
 - **C — Conversion:** Data loading, transformation, ETL, or migration, normally using SAP S/4HANA Migration Cockpit where suitable.
 - **E — Enhancement:** A supported extension such as a BAdI implementation, custom logic, or a new business object.
-- **F — Form:** Adobe Form design and output using Adobe LiveCycle Designer 11.0 for SAP solutions.
+- **F — Form:** Adobe Form design and output using Adobe LiveCycle Designer 11.0 for SAP solutions. Cloud form layouts (`.xdp` over a CDS or OData `.xsd`) are delivered by `abap-form-designer`.
 - **W — Workflow:** Flexible Workflow, SAP Build Process Automation, or classic SAP Business Workflow.
 - **A — Artificial Intelligence:** An AI use case designed around SAP Intelligent Scenario Lifecycle Management (ISLM) and suitable SAP AI services.
 
@@ -93,7 +93,7 @@ Use these statuses:
 
 - **Agent-executable:** The available ADT MCP tools can create or update the repository object and can run the relevant activation or automated validation. This will commonly cover supported RAP backend artifacts and ABAP Unit tests, subject to the connected system release and object support.
 - **Agent-assisted:** An agent can design or draft part of the artifact, but a developer must complete or validate it in another tool. Fiori Elements metadata and service design may fit here unless the available tools can prove end-to-end UI generation and testing.
-- **External/manual:** The primary lifecycle depends on tooling not exposed to the agent, such as Adobe LiveCycle Designer, Migration Cockpit configuration and execution, workflow administration or SAP Build Process Automation, key-user configuration, external-system setup, or business acceptance testing.
+- **External/manual:** The primary lifecycle depends on tooling not exposed to the agent, such as Adobe LiveCycle Designer (layout editing and rendering of cloud forms are agent-assisted through `abap-form-designer` when the BTP Forms service is configured; reopening in Designer and the system upload stay manual), Migration Cockpit configuration and execution, workflow administration or SAP Build Process Automation, key-user configuration, external-system setup, or business acceptance testing.
 
 For every status, name the evidence, missing capability, responsible role, and validation tool. Treat UI preview, browser behavior, forms rendering, workflow runtime, migration execution, external connectivity, and AI model quality as unverified unless the corresponding tool and environment are available.
 

@@ -5,7 +5,7 @@ A reusable Visual Studio Code workspace for agent-assisted SAP ABAP development 
 - Repository-wide Copilot routing in `.github/`
 - File-specific ABAP File Format (AFF) instructions
 - Project ABAP and Clean ABAP skills in `.github/skills/`
-- `modern-abap-solution-architect`, `modern-abap-developer`, and `modern-abap-reviewer` agents in `.github/agents/`
+- `modern-abap-solution-architect`, `modern-abap-developer`, `modern-abap-reviewer`, and `abap-form-designer` agents in `.github/agents/`
 - Guidance for an ADT-compatible multi-root workspace
 
 Development standards live in skills. Root and file-specific instructions provide discovery, object routing, AFF handling, and validation workflow.
@@ -100,6 +100,26 @@ The first line of its answer is `REVIEW RESULT: PASS` or `REVIEW RESULT: FAIL (<
 The reviewer runs locally in VS Code only. The ADT extension registers the ADT MCP server itself; enable `adt.mcpServer.enabled` in the settings. It exposes every destination configured and logged on in the extension (the workspace folders). To review another system, add it with `ABAP: New Destination`; no change to `.mcp.json` is needed. If the server is disabled or the destination is not logged on, the review fails with `CONNECTION`.
 
 CI support is planned; see [TODO.md](TODO.md).
+
+## Designing Adobe Forms
+
+Select the `abap-form-designer` agent to create or change SAP cloud Adobe Form layouts. It works on a form folder with the data schema (`.xsd`, from the CDS or OData form data provider, never edited), the layout (`.xdp`), and optional sample data (`data/*.xml`):
+
+```text
+forms/<FORM_NAME>/<name>.xsd
+forms/<FORM_NAME>/<name>.xdp
+forms/<FORM_NAME>/data/*.xml
+```
+
+It targets Adobe LiveCycle Designer 11.0 for SAP solutions only, avoids scripting where layout and data binding suffice, and recommends a CDS custom entity instead of sorting in the form. Each change is verified by rendering PDFs through the SAP Forms service by Adobe on BTP and checking text and geometry; it fails if it cannot render.
+
+Setup:
+
+1. `pip install requests pymupdf` (Python 3.9+).
+2. Create a service key for the SAP Forms service by Adobe in your BTP subaccount and set `ADS_TOKEN_URL`, `ADS_CLIENT_ID`, `ADS_CLIENT_SECRET`, and `ADS_API_URL` in your environment. Never commit them; `.env` and `out/` are git-ignored.
+3. For new forms, create `.github/skills/adobe-forms-designer/templates/skeleton.xdp` in Designer once (see the README in that folder).
+
+Sample data is sent to BTP. Use synthetic data; the agent anonymizes supplied data first. Reopening the result in Designer 11.0 for SAP and uploading it in *Maintain Form Templates* stay manual.
 
 ## ABAP File Formats
 

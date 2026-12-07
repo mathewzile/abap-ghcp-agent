@@ -7,6 +7,16 @@
 .github/customer/*
 !.github/customer/_template/
 
+# Customer form templates (keep the template folder). Sample data and render output
+# stay ignored even if the forms/* rule is removed to version your own forms.
+forms/*
+!forms/_template/
+forms/**/data/
+**/out/
+.env
+__pycache__/
+*.pyc
+
 # Operating system files
 .DS_Store
 Thumbs.db
