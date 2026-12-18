@@ -17,6 +17,9 @@ forms/**/data/
 __pycache__/
 *.pyc
 
+# Agent-generated documentation
+docs/*
+
 # Operating system files
 .DS_Store
 Thumbs.db
