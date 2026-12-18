@@ -19,6 +19,10 @@ Keep all of it. Inside `<template>` the first lines are `<?formServer …?>` ins
 
 `<?templateDesigner expand/rowpattern/floatingFieldPlaceholder …?>` instructions hold Designer UI state. They may change with edits; do not hand-craft them.
 
+## SFP variant (older Designer)
+
+Same structure, with `template` namespace `…/xfa-template/2.8/`, an empty `<uri/>` in the `xsdConnection`, `<?digestForSAP digest=…?>` instructions after `<?templateDesigner …?>`, and a root subform named after the XSD root (`data`). Refs may be unprefixed (`bind ref="INTERFACE_STRUCTURE.META_DATA"`). Embedded static logos are `<image contentType="image/jpg">` base64; static rich text is `<exData contentType="text/html">`. Never print or edit either.
+
 ## Layout
 
 - `pageSet` → `pageArea` (master page) → `contentArea`, plus header/footer subforms placed on the page area.

@@ -7,6 +7,10 @@
 - Output: print PDF rendered by Adobe Document Services (ADS). In the cloud this is the SAP Forms service by Adobe on BTP, which S/4HANA Cloud uses for form templates maintained in the *Maintain Form Templates* app.
 - Data source: an XSD generated from a CDS-based or Gateway OData form data provider. The agent never edits it.
 
+## SFP forms
+
+A second profile exists for the layout of SFP forms (see `classic-sfp-forms.md`). The Designer version is whatever the file declares (seen: ES 9 with template namespace 2.8, and 11.0 with 3.3). Use the XFA specification version that matches the namespace, never features above it. The rest of this note describes the cloud profile.
+
 ## Source order
 
 1. This skill and any form template in the user's `forms/` folder.

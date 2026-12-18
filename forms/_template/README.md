@@ -4,7 +4,7 @@ Create one folder per form under `forms/` (ignored by Git except this template):
 
 ```text
 forms/<FORM_NAME>/
-  <name>.xsd                 # from the CDS/OData form data provider; never edited by the agent
+  <name>.xsd                 # from the CDS/OData form data provider or the SFP form (context schema); never edited by the agent
   <name>.xdp                 # layout the agent changes; must sit next to the .xsd
   data/
     <scenario>.xml           # synthetic or anonymized sample data only

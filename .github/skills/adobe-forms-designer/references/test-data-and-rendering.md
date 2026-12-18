@@ -14,6 +14,8 @@ One `data/<scenario>.xml` and one `data/<scenario>.assert.json` per row. Generat
 
 Scenario data must be valid against the XSD, including empty required nodes; see "Test data must be complete" in `scripting-exceptions.md`. For ordering and pagination use a many-row scenario with the XML in reverse order, and `same_page` assertions to catch a heading stranded from its rows.
 
+Generate the base files with `check_xdp.py sample` (see `classic-sfp-forms.md`), then edit values for flag scenarios. For SFP forms, `sample` fills Graphic, Address, and text nodes and needs `--branch` for the other side of an Alternative; `normal` may instead use a real anonymized XML from the system.
+
 ## Assertions
 
 Format is documented at the top of `scripts/inspect_pdf.py`. For hidden content use paired scenarios:
