@@ -26,7 +26,7 @@ Update [the rosa-global skill](../rosa-global/SKILL.md) so it reflects the curre
    - Reference `rosa-mcp` tool names, never REST paths, base URLs, query strings, CORS, or HTTP status codes.
    - Use parameter names, enums, and defaults from the live tool definitions; where they differ from upstream, the tool definitions win.
    - Omit raw JSON request/response examples; describe the fields to read instead.
-   - Keep the **Target System** section (ask per destination, record in `/memories/repo/`) unchanged unless the tools gain a way to detect the system type.
+   - Keep the **Target System** section (ask per destination, record in `.github/customer/systems.md`) unchanged unless the tools gain a way to detect the system type.
    - Keep frontmatter `name: rosa-global` and a description that covers Clean Core level, release state, successor, and compliance lookups.
 6. Update the recorded upstream commit hash in the skill.
 7. Confirm [copilot-instructions.md](../../../.github/copilot-instructions.md) still routes Clean Core object identification to the skill.

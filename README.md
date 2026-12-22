@@ -5,7 +5,7 @@ A reusable Visual Studio Code workspace for agent-assisted SAP ABAP development 
 - Repository-wide Copilot routing in `.github/`
 - File-specific ABAP File Format (AFF) instructions
 - Project ABAP and Clean ABAP skills in `.claude/skills/`
-- `modern-abap-solution-architect`, `modern-abap-developer`, `modern-abap-reviewer`, and `abap-form-designer` agents in `.github/agents/`
+- `sap-developer-orchestrator`, `modern-abap-solution-architect`, `modern-abap-design-reviewer`, `modern-abap-developer`, `modern-abap-reviewer`, and `abap-form-designer` agents in `.github/agents/`
 - Guidance for an ADT-compatible multi-root workspace
 
 Development standards live in skills. Root and file-specific instructions provide discovery, object routing, AFF handling, and validation workflow.
@@ -70,11 +70,39 @@ Enable the ADT MCP server in the ABAP Development Tools settings when agentic ob
 
 Objects marked as unsupported by ABAP Development Tools for VS Code must be edited with ABAP Development Tools for Eclipse or SAP GUI.
 
+## Delivering A Requirement
+
+Select the `sap-developer-orchestrator` agent in a Copilot chat and paste the requirement, naming the ADT destination and package:
+
+```text
+XBB_DEV package ZSD_ORDER: <requirement>
+```
+
+It runs the workflow below and asks you when it needs a decision.
+
+1. The architect designs; its open questions come to you.
+2. The design reviewer passes or fails the design.
+3. You approve the design and choose the transport.
+4. The developer builds one work package at a time, and the reviewer checks each one against the design.
+5. With several packages, the reviewer checks them all together.
+6. You accept the result, report a defect, or change the requirement.
+
+After two failed reviews of the same design or package it asks you what to do. It never releases transports or commits to git, and form layouts stay with `abap-form-designer`.
+
+Each run keeps its requirement, design, reviews, and state in `docs/changes/<date>-<slug>/` (gitignored). To continue in a new chat, select the agent and send `resume docs/changes/<folder>`.
+
+Setup, in VS Code settings:
+
+- `adt.mcpServer.enabled`, and `adt.mcpServer.enableEditFileToolForABAPObjects` so the developer can edit objects.
+- `adt.mcpServer.accessRestrictions`: list your destination and every package to be changed.
+
+The agents name no model, so they use the one selected in the chat. Pinning a `model:` that your Copilot plan does not offer makes the agent fail with `400 The requested model is not supported`. If your plan offers stronger models, select one for the run, or add `model:` lines to the architect and reviewer agents.
+
 ## Customer Naming Conventions
 
 Customer naming conventions override the workspace defaults. Customer files are gitignored; only `.github/customer/_template/` is committed.
 
-1. Copy `.github/customer/_template/systems.md` to `.github/customer/systems.md` and add one row per ADT destination ID (the segment after `abap:/repotree-v1/`), with its role (DEV/QAS/PRD) and a profile name. Several destinations can share one profile.
+1. Copy `.github/customer/_template/systems.md` to `.github/customer/systems.md` and add one row per ADT destination ID (the segment after `abap:/repotree-v1/`), with its role (DEV/QAS/PRD), a profile name, and its system type and release. Several destinations can share one profile; leave it empty for default naming. The system type and release drive the ROSA, keyword documentation, feature availability, and lint lookups: see `.claude/skills/abap-development-guide/references/target-system.md`.
 2. For each profile, copy `naming-objects.md` and/or `naming-variables.md` from the template to `.github/customer/<profile>/` and adapt every row you use. Maintain all object types in use so one package does not mix customer and default styles.
 
 How it works: Copilot maps the target destination to its profile and applies customer rules per object type or variable kind. Anything not maintained falls back to defaults: Clean ABAP (no Hungarian notation) for variables, and `Z` + type prefix (`ZCL_`, `ZIF_`, `ZI_`, ...) for objects. Fallback names are flagged; set `Unlisted types: ask` in a profile to be asked instead. Unmapped destinations use defaults and Copilot says so. Rules and defaults live in `.claude/skills/abap-development-guide/references/naming.md`.
@@ -91,13 +119,13 @@ XBB_DEV package ZSD_ORDER
 XBB_DEV objects CLAS ZCL_SD_ORDER_PRICING, DDLS ZI_SALESORDER
 ```
 
-The reviewer is read-only: it never edits files, runs commands, or changes, activates, fixes, or transports objects. It always runs ATC (which stores a check result in the system) and checks Clean Core (ATC plus ROSA released-object lookup), naming (customer profile first, defaults otherwise), and runtime robustness (dumps, memory, uncaught exceptions).
+The reviewer is read-only: it never edits files, runs commands, or changes, activates, fixes, or transports objects. It always runs ATC (which stores a check result in the system) and ABAP Unit, and checks Clean Core (ATC plus ROSA released-object lookup), naming (customer profile first, defaults otherwise), and runtime robustness (dumps, memory, uncaught exceptions). Given a design file, it also checks the code against it.
 
 The first line of its answer is `REVIEW RESULT: PASS` or `REVIEW RESULT: FAIL (<reasons>)`, followed by a summary and a findings table sorted by severity: Blocker, Major, Minor, then Existing Blocker, Existing Major, Existing Minor, then Info. Blocker and Major findings fail the review. For transports, findings in code the transport did not change are rated "Existing" and never block. The review also fails with `CONNECTION` when the ADT MCP server or the destination is not reachable, and with `ATC` when ATC cannot run; it never falls back to a static-only review.
 
 ### ADT MCP server access
 
-The reviewer runs locally in VS Code only. The ADT extension registers the ADT MCP server itself; enable `adt.mcpServer.enabled` in the settings. It exposes every destination configured and logged on in the extension (the workspace folders). To review another system, add it with `ABAP: New Destination`; no change to `.mcp.json` is needed. If the server is disabled or the destination is not logged on, the review fails with `CONNECTION`.
+The reviewer runs locally in VS Code only. The ADT extension registers the ADT MCP server itself; enable `adt.mcpServer.enabled` in the settings. The agents refer to it by the name `ADT MCP Server`. It exposes every destination configured and logged on in the extension (the workspace folders). To review another system, add it with `ABAP: New Destination`; no change to `.mcp.json` is needed. If the server is disabled or the destination is not logged on, the review fails with `CONNECTION`.
 
 CI support is planned; see [TODO.md](TODO.md).
 

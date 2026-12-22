@@ -10,12 +10,12 @@ Adapted from [ClementRingot/ROSA](https://github.com/ClementRingot/ROSA/blob/39e
 
 Every tool call needs the correct `system_type` and, for `private_cloud` or `on_premise`, `version`. The tool default (`public_cloud`) returns only Level A objects and gives wrong answers for other system types.
 
-1. Identify the ADT destination in use (from the workspace folder or `abap_list_destinations`).
-2. Check `/memories/repo/` for a recorded `system_type` and `version` for that destination.
-3. If none is recorded, ask the user before calling any ROSA tool:
+1. Identify the ADT destination in use (from the workspace folder or `abap_destination_list`).
+2. Read **System type** (`system_type`) and **Release** (`version`) from that destination's row in `.github/customer/systems.md` (exact path; gitignored). Other documentation lookups use the same row: see [Target system](../abap-development-guide/references/target-system.md).
+3. If they are not recorded, ask the user before calling any ROSA tool. If you cannot ask, report the missing value and stop.
    - `system_type`: `public_cloud` (S/4HANA Cloud Public Edition), `btp` (BTP ABAP Environment), `private_cloud` (S/4HANA Cloud Private Edition), or `on_premise`.
    - `version` (only for `private_cloud`/`on_premise`): `latest` or a release such as `2023_3` (= 2023 FPS03/SP03). Use `sap_list_versions` to offer valid values.
-4. Record the answer in `/memories/repo/` as `<DESTINATION>: system_type=<value>, version=<value>`. Without repository memory, reuse the answer in this session only. Never write destination details to tracked files.
+4. Record the answer in the `System type` and `Release` columns of `.github/customer/systems.md` (format: `.github/customer/_template/systems.md`). A read-only agent reuses the answer in its session only. Never write destination details to tracked files.
 
 ## Clean Core Levels
 

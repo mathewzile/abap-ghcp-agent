@@ -8,7 +8,7 @@ Resolve naming before proposing names, creating or generating objects, or review
 
 1. **Identify the target system.** Use the ADT destination ID: the workspace folder segment after `abap:/repotree-v1/` of the edited file, or the destination passed to ADT MCP creation and generator tools. If neither identifies one system, ask the user.
 2. **Look up the profile.** Read `.github/customer/systems.md` by its exact path. Customer files are gitignored, so workspace search tools may skip them.
-   - Destination not listed, or file missing: use the defaults below and state "No customer naming convention maintained for `<destination>`; defaults applied."
+   - Destination not listed, its profile empty, or file missing: use the defaults below and state "No customer naming convention maintained for `<destination>`; defaults applied."
    - Destination listed more than once: stop and ask the user.
    - Role other than `DEV`: warn before creating or changing repository objects.
 3. **Apply rules per kind and per object type.** Read `.github/customer/<profile>/naming-objects.md` and `naming-variables.md`. A customer rule wins for each type it defines. If the profile names an ATC naming check variant, that variant is authoritative.
