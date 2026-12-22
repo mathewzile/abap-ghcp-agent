@@ -15,10 +15,10 @@
 - Express intent through names, structure, and methods before adding comments.
 - Comments explain why, constraints, compatibility decisions, or non-obvious behavior; they do not narrate the next statement.
 - Use methods to separate conceptual steps instead of banner comments and long procedural blocks.
-- Use quote comments before the statement they describe. Delete commented-out code and manual version-history markers; source control preserves history.
-- Use `"` comments, not `*`; do not add method-signature or end-of-block comments. Keep design explanations in design documents rather than source code.
+- Use `"` comments before the statement they describe, not `*`. Delete commented-out code and manual version-history markers; source control preserves history.
+- Do not add method-signature or end-of-block comments. Keep design explanations in design documents rather than source code.
 - Add an owner or identifier to `FIXME`, `TODO`, or `XXX` comments when they are genuinely necessary.
-- Use ABAP Doc for public APIs and avoid duplicating message text in comments.
+- Follow the [project documentation guidance](../../abap-development-guide/references/ui-and-documentation.md#documentation) and avoid duplicating message text in comments.
 - Prefer ATC pragmas over obsolete pseudo-comments when suppressing a justified finding.
 
 ## Formatting

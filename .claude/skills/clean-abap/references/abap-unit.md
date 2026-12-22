@@ -20,8 +20,8 @@
 ## Test data and assertions
 
 - Make important test data meaningful and make deliberately meaningless values obvious. Use constants when a value expresses purpose or is reused.
-- Prefer a few focused assertions and the most specific assertion available from `cl_abap_unit_assert` or the project test library.
-- Use `cl_abap_unit_assert`; do not use obsolete `cl_aunit_assert`.
+- Derive expected values independently from a literal, worked example or requirement, not the implementation under test.
+- Prefer a few focused assertions and the most specific assertion available from `cl_abap_unit_assert` or the project test library, not obsolete `cl_aunit_assert`.
 - Assert content or a meaningful quality, not only row counts or incidental implementation details.
 - Use custom assertions when they remove repeated, domain-specific assertion code.
 - Use `cl_abap_unit_assert=>fail( )` when an expected exception is not raised. Test expected exception types and relevant context.
@@ -29,5 +29,5 @@
 
 ## Test doubles
 
-- Use `cl_abap_testdouble` for class dependencies, `cl_function_test_environment` for function modules, and `cl_osql_test_environment` for database, CDS, or AMDP isolation where appropriate.
+- Where supported, use `cl_abap_testdouble` for object dependencies, `cl_function_test_environment` for function modules and `cl_osql_test_environment` for ABAP SQL dependencies. For logic inside CDS or AMDP, check the corresponding test framework rather than assuming SQL doubles isolate native database calls.
 - Needing extensive test doubles can indicate that the production architecture needs simpler dependencies. Apply Clean ABAP rules to test code as well as production code.

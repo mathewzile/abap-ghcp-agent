@@ -5,10 +5,8 @@ applyTo: "**/*.xdp,**/*.xsd"
 ---
 # Cloud Form Template Instructions
 
-- Standalone cloud form templates (an `.xdp` next to its `.xsd`, not inside an ABAP repository object) follow the `adobe-forms-designer` skill. Use the `abap-form-designer` agent for changes.
-- Target Adobe LiveCycle Designer 11.0 for SAP solutions only (generator ends in `_SAP`, XFA template 3.3).
-- Never edit the `.xsd`; it is generated from the CDS or OData form data provider. A schema change is a CDS change.
-- Keep the XML declaration, encoding, `<?xfa?>` and `<?formServer?>` instructions, `connectionSet`, and `fileDigest` exactly as found. Do not read raw `.xdp` files into context: they hold large base64 images. Use the skill's `check_xdp.py outline`.
-- Prefer layout and data binding over scripts. Script only for conditional hiding that data cannot express. Never sort in the form; recommend a CDS custom entity.
-- Sample data must be synthetic. Do not send data with personal data to any external service.
-- Reopen the changed `.xdp` in Designer 11.0 for SAP and test it in the target system; these steps cannot be automated.
+- For repository-owned `.xdp`, follow [AFF resources](../coding/aff-resources.instructions.md) instead.
+- For standalone cloud templates, use the `abap-form-designer` agent and the `adobe-forms-designer` skill's [cloud profile](../../../.claude/skills/adobe-forms-designer/references/designer-for-sap-scope.md#target). Inspect layouts with `check_xdp.py outline`, not raw XML.
+- Never edit the generated `.xsd`. Route schema changes to the CDS or OData provider using `abap-development-guide` then `clean-abap`.
+- Use synthetic test data only. Never send personal data to external services.
+- Follow the skill's [test data and rendering workflow](../../../.claude/skills/adobe-forms-designer/references/test-data-and-rendering.md). Report reopening in Designer and testing in the target system as manual steps.

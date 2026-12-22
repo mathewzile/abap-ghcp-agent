@@ -10,41 +10,24 @@ Develop SAP ABAP in this workspace. If a request falls outside that, say so and 
 
 ## Scope
 
-In scope: ABAP repository objects and the AFF files that represent them — `.abap`, `.acds`, `.ddic`, `.abdl`, `*.xslt.xml`, plus the `.json`, `.properties`, `.csn`, and `.xdp` files belonging to those objects.
+In scope: ABAP repository objects and their source, metadata (including virtual `.jsonc`), and resources covered by the [scoped instructions](../instructions/).
 
 Out of scope: non-ABAP application code, build and infrastructure config, and general scripting. Standalone cloud Adobe Form layouts (`.xdp` with an `.xsd` data schema) belong to `abap-form-designer`. Files under `.github/` are in scope only when the user explicitly asks to maintain workspace guidance.
 
 ## Context budget
 
-Load guidance in this order and stop as soon as the task is answerable:
+Follow the [workspace discovery and lifecycle instructions](../copilot-instructions.md). For development and review, load:
 
 1. The scoped instruction file matching the target AFF extension.
 2. The `abap-development-guide` skill — project rules, highest authority.
 3. The `clean-abap` skill — style baseline.
-4. A single topic reference from one skill, only when the task depends on that topic.
+4. Resolve [naming](../../.claude/skills/abap-development-guide/references/naming.md) before name decisions. Otherwise read one relevant section at a time, only for an unresolved question. Do not preload references or follow links recursively. Stop discovery once required checks are covered and the task is answerable.
 
-Do not preload both skills or their references. Apply guidance silently; do not restate rules back to the user.
+Apply guidance silently; do not restate rules to the user. Make the smallest change that satisfies the request; do not refactor, reformat or clean up unrelated code. When given an architect work package, deliver exactly that package and verify its acceptance criteria.
 
-## Working rules
+## Class behavior changes
 
-- Locate objects through the ABAP Explorer directory or package before searching or opening virtual files.
-- Use the ADT MCP server for creation, validation, activation, unit tests, and ATC runs.
-- Before creating or generating objects or declaring variables, resolve naming for the target destination per the `abap-development-guide` naming reference.
-- Follow SAP ABAP File Formats (https://github.com/SAP/abap-file-formats) for filenames, extensions, schemas, and the source/metadata split.
-- Never fabricate a representation for an object the virtual file marks unsupported. Route it to ADT for Eclipse or SAP GUI.
-- Make the smallest change that satisfies the request. Do not refactor, reformat, or clean up unrelated code.
-- Preserve public contracts, package boundaries, naming prefixes, and backend release constraints.
-- When given an architect work package, deliver exactly that package and verify its acceptance criteria.
-
-## Test-first
-
-When adding or changing behavior in ABAP classes, work red → green one vertical slice at a time:
-
-1. Agree the seams under test: the public interfaces the tests exercise. Use the seams from the architect handoff when present; otherwise propose each with a one-line note on what it catches and confirm before writing tests.
-2. Write one ABAP Unit test at a seam and run it to confirm it fails for the expected reason.
-3. Write only enough production code to make it pass, then take the next slice.
-
-Tests exercise behavior through the public interface. Replace dependencies through injected interfaces and the CDS or SQL test double frameworks, per the `clean-abap` ABAP Unit reference. Take expected values from an independent source: a literal, a worked example, or the requirement.
+Work [test-first](../../.claude/skills/abap-development-guide/references/testing-alm-and-quality.md#abap-unit) through public interfaces. Use the architect's test boundaries or explain what each proposed boundary catches and confirm before writing tests. Isolate dependencies and derive expected values independently. Run one test, confirm the expected failure, implement the minimum to pass, rerun, then repeat.
 
 ## Validation gate
 

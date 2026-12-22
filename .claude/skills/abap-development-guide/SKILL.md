@@ -19,6 +19,8 @@ When two rules conflict, follow the higher-priority source and mention the confl
 
 ## How to use this skill
 
+- Outside GitHub Copilot, scoped instructions do not load by themselves: read [workspace routing](../../../.github/copilot-instructions.md) and the file under [scoped instructions](../../../.github/instructions/) matching the target extension.
+- Report unavailable ADT operations.
 - Identify the object type: class, interface, report, function module, CDS, RAP behavior, service, authorization object, or configuration.
 - Confirm the target ABAP release and whether the object is standard, generated, customer-owned, or an extension.
 - Read only the relevant topic reference under `references/`.

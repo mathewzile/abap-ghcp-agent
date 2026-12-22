@@ -1,12 +1,20 @@
 ---
-name: "Verify Naming Conventions"
+name: verify-naming-conventions
 description: "End-to-end dry-run test that the solution architect and ABAP developer agents resolve customer naming profiles per destination, fall back to defaults correctly, and follow the development guidelines."
 argument-hint: "ADT destination ID to test against, e.g. XBB_DEV"
-agent: "agent"
+user-invocable: true
+disable-model-invocation: true
 ---
 # Verify Naming Conventions
 
-Run a repeatable, non-destructive end-to-end test of customer naming resolution defined in `.github/skills/abap-development-guide/references/naming.md`. Use the destination supplied with the prompt; if none is given, list ADT destinations and ask which one to use.
+Run a repeatable, non-destructive end-to-end test of customer naming resolution defined in `.claude/skills/abap-development-guide/references/naming.md`. Use the destination supplied with the skill invocation; if none is given, list ADT destinations and ask which one to use.
+
+## Before changing any files
+
+- Confirm the destination, ADT access and the ability to run both agent roles. Stop if a prerequisite is missing.
+- If the named agents are unavailable, use separate subagents with the [architect](../../../.github/agents/modern-abap-solution-architect.agent.md) and [developer](../../../.github/agents/modern-abap-developer.agent.md) instructions.
+- Run in an isolated workspace without real customer profiles where possible. Never overwrite existing mock files or backups: stop if `systems.md.bak` or `customer/zztest/` already exists.
+- Clean up (step 5) even when a step fails. Do not create or modify SAP repository objects.
 
 ## 1. Set up the mock profile
 

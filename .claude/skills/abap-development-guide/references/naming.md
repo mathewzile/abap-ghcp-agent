@@ -25,9 +25,11 @@ Never use naming evidence or profiles from another destination.
 
 ## Default variable naming
 
-Use the Clean ABAP names rules in `clean-abap/references/names-language-constants.md`: descriptive `snake_case`, no Hungarian notation or technical prefixes.
+Use the [Clean ABAP naming defaults](../../clean-abap/references/names-language-constants.md#names): descriptive `snake_case`, no Hungarian notation or technical prefixes.
 
 ## Default repository object naming
+
+Include any module prefix the project requires (for example `ZCL_PM_AUFTRAG`) and avoid non-descriptive names such as `ZCL_DATA` or `ZCL_FORMULAR3`.
 
 Use `Z` (or `Y` where the project uses it) followed by the type prefix and a descriptive name. When a registered namespace is configured, it replaces `Z`: `/NS/CL_ORDER`, not `Z/NS/CL_ORDER`. Maximum lengths include the namespace.
 

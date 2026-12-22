@@ -4,7 +4,7 @@ A reusable Visual Studio Code workspace for agent-assisted SAP ABAP development 
 
 - Repository-wide Copilot routing in `.github/`
 - File-specific ABAP File Format (AFF) instructions
-- Project ABAP and Clean ABAP skills in `.github/skills/`
+- Project ABAP and Clean ABAP skills in `.claude/skills/`
 - `modern-abap-solution-architect`, `modern-abap-developer`, `modern-abap-reviewer`, and `abap-form-designer` agents in `.github/agents/`
 - Guidance for an ADT-compatible multi-root workspace
 
@@ -59,8 +59,8 @@ The workspace discovery path is:
 
 1. `.github/copilot-instructions.md` routes virtual-filesystem, ADT MCP, AFF, and skill discovery.
 2. `.github/instructions/` applies object and extension-specific workflow instructions.
-3. `.github/skills/abap-development-guide/` supplies project development standards.
-4. `.github/skills/clean-abap/` supplies general Clean ABAP guidance when it does not conflict with the project guide.
+3. `.claude/skills/abap-development-guide/` supplies project development standards.
+4. `.claude/skills/clean-abap/` supplies general Clean ABAP guidance when it does not conflict with the project guide.
 
 Select the `modern-abap-developer` agent in Copilot Chat for ABAP work. It adds a scope boundary, an ordered context budget so only the needed guidance is loaded, and an activation, test, and ATC validation gate.
 
@@ -77,7 +77,7 @@ Customer naming conventions override the workspace defaults. Customer files are 
 1. Copy `.github/customer/_template/systems.md` to `.github/customer/systems.md` and add one row per ADT destination ID (the segment after `abap:/repotree-v1/`), with its role (DEV/QAS/PRD) and a profile name. Several destinations can share one profile.
 2. For each profile, copy `naming-objects.md` and/or `naming-variables.md` from the template to `.github/customer/<profile>/` and adapt every row you use. Maintain all object types in use so one package does not mix customer and default styles.
 
-How it works: Copilot maps the target destination to its profile and applies customer rules per object type or variable kind. Anything not maintained falls back to defaults: Clean ABAP (no Hungarian notation) for variables, and `Z` + type prefix (`ZCL_`, `ZIF_`, `ZI_`, ...) for objects. Fallback names are flagged; set `Unlisted types: ask` in a profile to be asked instead. Unmapped destinations use defaults and Copilot says so. Rules and defaults live in `.github/skills/abap-development-guide/references/naming.md`.
+How it works: Copilot maps the target destination to its profile and applies customer rules per object type or variable kind. Anything not maintained falls back to defaults: Clean ABAP (no Hungarian notation) for variables, and `Z` + type prefix (`ZCL_`, `ZIF_`, `ZI_`, ...) for objects. Fallback names are flagged; set `Unlisted types: ask` in a profile to be asked instead. Unmapped destinations use defaults and Copilot says so. Rules and defaults live in `.claude/skills/abap-development-guide/references/naming.md`.
 
 To re-verify the setup end to end, run `/verify-naming-conventions <destination>` in Copilot Chat.
 
@@ -117,7 +117,7 @@ Setup:
 
 1. `pip install requests pymupdf` (Python 3.9+).
 2. Create a service key for the SAP Forms service by Adobe in your BTP subaccount and set `ADS_TOKEN_URL`, `ADS_CLIENT_ID`, `ADS_CLIENT_SECRET`, and `ADS_API_URL` in your environment. Never commit them; `.env` and `out/` are git-ignored.
-3. For new forms, create `.github/skills/adobe-forms-designer/templates/skeleton.xdp` in Designer once (see the README in that folder).
+3. For new forms, create `.claude/skills/adobe-forms-designer/templates/skeleton.xdp` in Designer once (see the README in that folder).
 
 Sample data is sent to BTP. Use synthetic data; the agent anonymizes supplied data first. Reopening the result in Designer 11.0 for SAP and uploading it in *Maintain Form Templates* stay manual.
 
@@ -127,4 +127,10 @@ Repository representations follow [SAP ABAP File Formats](https://github.com/SAP
 
 ## Maintaining Guidance
 
-Run `/maintain-abap-guidance` in Copilot Chat to audit upstream Clean ABAP guidance, the ABAP Development Guide, AFF definitions, extension changes, duplicate rules, and discovery coverage.
+These skills run only when you invoke them in Copilot Chat or Claude Code:
+
+- `/update-abap-guidance [scope, release, or source]` audits and updates ABAP guidance, AFF coverage, and discovery rules.
+- `/update-rosa-skill [commit or tag]` syncs the local ROSA skill with upstream guidance and live MCP tool definitions. Defaults to `main`.
+- `/verify-naming-conventions <destination>` tests customer naming and fallback rules without creating ABAP repository objects.
+
+All skills live in [.claude/skills/](.claude/skills/), which GitHub Copilot and Claude Code both read; do not add copies under `.github/skills/`. Run the manual skills in Copilot agent mode. In Claude Code, open the repository root. Claude Code needs its own access to the required MCP tools; the VS Code ADT connection is not automatically shared.

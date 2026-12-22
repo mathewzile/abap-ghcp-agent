@@ -8,6 +8,7 @@ Based on Security, pp. 226-253: common vulnerabilities (pp. 229-230), threats (p
 
 - Consider security from the beginning of development, not only during incident response or final review.
 - Validate external and user-controlled input before using it in database statements, dynamic programming, file paths, commands, or output.
+- For XSLT and Simple Transformations, review untrusted XML, external entities and dynamic calls at the transformation boundary.
 - Use fixed table and field names. Never build a dynamic `WHERE` condition from user input; implement allowed choices through a whitelist such as `CASE`.
 - Avoid `CLIENT SPECIFIED`, `EXEC SQL`, and cross-client access unless the design explicitly requires them and the risk is controlled.
 - Encode output appropriately to prevent cross-site scripting in SAP web applications.

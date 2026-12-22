@@ -12,6 +12,8 @@ Rules and tooling for the `abap-form-designer` agent. Two profiles, detected by 
 
 Neither is Adobe's own Designer, AEM Forms, or Acrobat.
 
+When not already running as the `abap-form-designer` agent, follow the [form designer role](../../../.github/agents/abap-form-designer.agent.md). Use synthetic data only and report any missing rendering prerequisites.
+
 ## Workflow
 
 1. Identify the form folder: `*.xsd`, `*.xdp`, optional `data/*.xml`.

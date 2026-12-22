@@ -45,7 +45,7 @@ Violations: ATC priority 1–2; dependencies above the allowed level, deprecated
 
 ## Check B — Naming
 
-Resolve the profile per `.github/skills/abap-development-guide/references/naming.md` (read customer files by exact path) and state it, or that defaults applied. Check object names (pattern, namespace, length) and, in reviewed code, declared variables, parameters, attributes, constants, types, and local classes. Customer rules first, defaults for undefined kinds; a profile ATC naming variant joins Check A and is authoritative. Apply the reference's framework-signature and legacy-style exceptions.
+Resolve the profile per `.claude/skills/abap-development-guide/references/naming.md` (read customer files by exact path) and state it, or that defaults applied. Check object names (pattern, namespace, length) and, in reviewed code, declared variables, parameters, attributes, constants, types, and local classes. Customer rules first, defaults for undefined kinds; a profile ATC naming variant joins Check A and is authoritative. Apply the reference's framework-signature and legacy-style exceptions.
 
 ## Check C — Robustness
 

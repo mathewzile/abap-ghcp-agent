@@ -6,6 +6,7 @@
 - Template namespace `http://www.xfa.org/schema/xfa-template/3.3/`; connection set namespace `http://www.xfa.org/schema/xfa-connection-set/2.8/`.
 - Output: print PDF rendered by Adobe Document Services (ADS). In the cloud this is the SAP Forms service by Adobe on BTP, which S/4HANA Cloud uses for form templates maintained in the *Maintain Form Templates* app.
 - Data source: an XSD generated from a CDS-based or Gateway OData form data provider. The agent never edits it.
+- For standalone cloud templates, preserve the XML declaration, encoding, `<?xfa?>` and `<?formServer?>` instructions, `connectionSet` and `fileDigest` exactly as found. Add scripts only for conditional hiding that binding cannot express. Do not sort in the form; request ordered data from a CDS custom entity. The general [sorting exception](scripting-exceptions.md#not-done-by-default-sorting) does not apply to this profile.
 
 ## SFP forms
 
